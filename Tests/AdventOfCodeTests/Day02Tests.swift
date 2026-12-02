@@ -18,9 +18,16 @@ struct Day02Tests {
         #expect(challenge.part1() == expectedResult)
     }
 
-    @Test
-    func testPart2() {
-//        let challenge = Day02(data: testData)
-//        #expect(challenge.part2() == 193050)
+    @Test(
+        arguments: [
+            (input: "rybryb", expectedResult: 32),
+            (input: "vrvbvg", expectedResult: 33),
+            (input: "groovyyoyo", expectedResult: 55),
+            (input: "roygbvroygbvroygbv", expectedResult: 103),
+        ]
+    )
+    func testPart2(input: String, expectedResult: Int) {
+        let challenge = Day02(data: input)
+        #expect(challenge.part2() == expectedResult)
     }
 }

@@ -28,18 +28,7 @@ struct Day02: AdventDay {
                 continue
             }
 
-            let currentIndex = getIndex(of: currentPosition, in: order)
-            let nextIndex = getIndex(of: nextPosition, in: order)
-
-            let resultIncrement: Int
-            if currentIndex == nextIndex {
-                resultIncrement = order.count
-            } else if currentIndex < nextIndex {
-                resultIncrement = nextIndex - currentIndex
-            } else {
-                resultIncrement = order.count - currentIndex + nextIndex
-            }
-
+            let resultIncrement = calculateDistance(from: currentPosition, to: nextPosition)
             cache[cacheKey] = resultIncrement
             result += resultIncrement
         }
@@ -47,7 +36,33 @@ struct Day02: AdventDay {
         return result
     }
 
-    // func part2() -> Int {}
+    func part2() -> Int {
+        var instructionCounts: [Character: Int] = [:]
+        for nextPosition in instructions {
+            instructionCounts[nextPosition] = (instructionCounts[nextPosition] ?? 0) + 1
+        }
+
+        var currentPosition: Character = order[0]
+        var result = 0
+
+        if let initialCount = instructionCounts[currentPosition] {
+            result += initialCount * order.count
+        }
+
+        // After the first value, the next longest distance is the end of the order, so just reversing to simplify.
+        // e.g. [r, o, y, g, b, v] -> [r, v, b, g, y, o]
+        for nextCharacter in order.dropFirst().reversed() {
+            guard let countMatchingCurrent = instructionCounts[nextCharacter] else {
+                continue
+            }
+
+            let initialDistance = calculateDistance(from: currentPosition, to: nextCharacter)
+            result += initialDistance + ((countMatchingCurrent - 1) * order.count)
+            currentPosition = nextCharacter
+        }
+
+        return result
+    }
 
     private func getIndex(of position: Character, in values: [Character]) -> Int {
         guard let index = values.firstIndex(of: position) else {
@@ -60,5 +75,18 @@ struct Day02: AdventDay {
     private struct Key: Hashable {
         let from: Character
         let to: Character
+    }
+
+    private func calculateDistance(from: Character, to: Character) -> Int {
+        let currentIndex = getIndex(of: from, in: order)
+        let nextIndex = getIndex(of: to, in: order)
+
+        return if currentIndex == nextIndex {
+            order.count
+        } else if currentIndex < nextIndex {
+            nextIndex - currentIndex
+        } else {
+            order.count - currentIndex + nextIndex
+        }
     }
 }
