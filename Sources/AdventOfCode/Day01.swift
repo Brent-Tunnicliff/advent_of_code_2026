@@ -14,20 +14,33 @@ struct Day01: AdventDay {
     }
 
     func part1() -> Int {
+        multiplyFirstThree(
+            of: getIdCounts().sorted {
+                $0.value > $1.value
+            }
+        )
+    }
+
+    func part2() -> Int {
+        multiplyFirstThree(
+            of: getIdCounts().sorted {
+                $0.value < $1.value
+            }
+        )
+    }
+
+    private func getIdCounts() -> [Int: Int] {
         var idCounts: [Int: Int] = [:]
 
         for id in entities {
             idCounts[id] = (idCounts[id] ?? 0) + 1
         }
 
-        let idsSortedByCount = idCounts.sorted {
-            $0.value > $1.value
-        }
-
-        return idsSortedByCount[0].key * idsSortedByCount[1].key * idsSortedByCount[2].key
+        return idCounts
     }
 
-//    func part2() -> Int {
-//
-//    }
+    private func multiplyFirstThree(of values: [(key: Int, value: Int)]) -> Int {
+        // We assume there is always more than 3 present, so no safety checks.
+        values[0].key * values[1].key * values[2].key
+    }
 }
