@@ -1,4 +1,4 @@
-// Copyright © 2024 Brent Tunnicliff <brent@tunnicliff.dev>
+// Copyright © 2026 Brent Tunnicliff <brent@tunnicliff.dev>
 
 import AOCHelper
 import Algorithms
