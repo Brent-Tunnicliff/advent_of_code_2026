@@ -1,0 +1,20 @@
+# Copyright © 2024 Brent Tunnicliff <brent@tunnicliff.dev>
+
+name: Pipeline
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build package
+        run: swift build
+      - name: Run tests
+        run: swift test
+
+  lint:
+    uses: Brent-Tunnicliff/workflow-common-apple/.github/workflows/lint.yml@v2
