@@ -34,7 +34,40 @@ struct Day03: AdventDay {
         return result
     }
 
-    // func part2() -> Int {}
+    func part2() -> Int {
+        // We can ignore the ground positions.
+        let grid = grid.removing(value: .ground)
+        let startingPositions = grid.values.keys
+        var result = 0
+
+        for startingPosition in startingPositions {
+            // We need to account for rotated/diagonal boxes too now.
+            let topTrailingPositions = grid.values.keys.filter {
+                ($0.y == startingPosition.y && $0.x > startingPosition.x)
+                    || ($0.y > startingPosition.y && $0.x > startingPosition.x)
+            }
+
+            for topTrailingPosition in topTrailingPositions {
+                let differenceX = topTrailingPosition.x - startingPosition.x
+                let differenceY = topTrailingPosition.y - startingPosition.y
+                let bottomLeadingPosition = Grid.Key(
+                    x: startingPosition.x - differenceY,
+                    y: startingPosition.y + differenceX
+                )
+
+                let bottomTrailingPosition = Grid.Key(
+                    x: topTrailingPosition.x - differenceY,
+                    y: topTrailingPosition.y + differenceX
+                )
+
+                if grid[bottomLeadingPosition] == .tree, grid[bottomTrailingPosition] == .tree {
+                    result += 1
+                }
+            }
+        }
+
+        return result
+    }
 }
 
 extension Day03 {

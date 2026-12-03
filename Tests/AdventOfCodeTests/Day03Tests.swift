@@ -115,7 +115,100 @@ struct Day03Tests {
         #expect(challenge.part1() == expectedResult)
     }
 
-    @Test
-    func testPart2() {
+    @Test(
+        arguments: [
+            (
+                input: """
+                #...#
+                .....
+                .....
+                .....
+                #...#
+                """,
+                expectedResult: 1
+            ),
+            (
+                input: """
+                .#...
+                ....#
+                .....
+                #....
+                ...#.
+                """,
+                expectedResult: 1
+            ),
+            (
+                input: """
+                ..#..
+                .....
+                #...#
+                .....
+                ..#..
+                """,
+                expectedResult: 1
+            ),
+            (
+                input: """
+                ....#..
+                .......
+                #......
+                .......
+                ......#
+                .......
+                ..#....
+                """,
+                expectedResult: 1
+            ),
+            (
+                input: """
+                #..#..#
+                .......
+                .......
+                #..#..#
+                .......
+                .......
+                #..#..#
+                """,
+                expectedResult: 6
+            ),
+            (
+                input: """
+                ..#....
+                ....#..
+                .#....#
+                ...#...
+                #....#.
+                ..#....
+                ....#..
+                """,
+                expectedResult: 6
+            ),
+            (
+                input: """
+                #.###
+                .##.#
+                ##.##
+                .#.#.
+                .##.#
+                """,
+                expectedResult: 5
+            ),
+            (
+                input: """
+                #######
+                #######
+                #######
+                #######
+                #######
+                #######
+                #######
+                """,
+                expectedResult: 196
+            ),
+        ]
+    )
+    func testPart2(input: String, expectedResult: Int) {
+        let challenge = Day03(data: input)
+        #expect(challenge.part2() == expectedResult)
     }
 }
