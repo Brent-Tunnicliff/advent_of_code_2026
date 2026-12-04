@@ -45,10 +45,8 @@ struct Day04: AdventDay {
         }
 
         var numberOfDigits = uniqueKnownDigits.count
-        var calculatingNumberOfDigits = true
-        while calculatingNumberOfDigits {
+        while true {
             guard numberOfDigits < barcode.count else {
-                calculatingNumberOfDigits = false
                 break
             }
 
@@ -59,23 +57,19 @@ struct Day04: AdventDay {
 
             var isValid = true
             var firstDigitsWithAssumedValues = firstDigits
-            for chunk in chunks.dropFirst() {
-                guard isValid else {
-                    break
-                }
-
+            chunksLoop: for chunk in chunks.dropFirst() {
                 for (index, digit) in Array(chunk).enumerated() where digit != .unknown {
                     if firstDigitsWithAssumedValues[index] == .unknown {
                         firstDigitsWithAssumedValues[index] = digit
                     } else if firstDigitsWithAssumedValues[index] != digit {
                         isValid = false
-                        break
+                        break chunksLoop
                     }
                 }
             }
 
             if isValid {
-                calculatingNumberOfDigits = false
+                break
             } else {
                 numberOfDigits += 1
             }
