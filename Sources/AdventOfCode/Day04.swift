@@ -23,56 +23,66 @@ struct Day04: AdventDay {
         var result = 0
 
         for barcode in barcodes {
-            let uniqueKnownDigits = Set(barcode.filter(\.isKnown))
-            guard uniqueKnownDigits.count > 1 else {
-                result += 1
-                continue
-            }
-
-            var numberOfDigits = uniqueKnownDigits.count
-            var calculatingNumberOfDigits = true
-            while calculatingNumberOfDigits {
-                guard numberOfDigits < barcode.count else {
-                    calculatingNumberOfDigits = false
-                    break
-                }
-
-                let chunks = barcode.chunks(ofCount: numberOfDigits)
-                    .map { Array($0) }
-
-                let firstDigits = chunks[chunks.startIndex]
-
-                var isValid = true
-                var firstDigitsWithAssumedValues = firstDigits
-                for chunk in chunks.dropFirst() {
-                    guard isValid else {
-                        break
-                    }
-
-                    for (index, digit) in Array(chunk).enumerated() where digit != .unknown {
-                        if firstDigitsWithAssumedValues[index] == .unknown {
-                            firstDigitsWithAssumedValues[index] = digit
-                        } else if firstDigitsWithAssumedValues[index] != digit {
-                            isValid = false
-                            break
-                        }
-                    }
-                }
-
-                if isValid {
-                    calculatingNumberOfDigits = false
-                } else {
-                    numberOfDigits += 1
-                }
-            }
-
-            result += numberOfDigits
+            result += calculateMinimumNumberOfInstructions(for: barcode)
         }
 
         return result
     }
 
-    // func part2() -> Int {}
+    func part2() -> Int {
+        var combinedBarcode: Barcode = []
+        for barcode in barcodes {
+            combinedBarcode.append(contentsOf: barcode)
+        }
+
+        return calculateMinimumNumberOfInstructions(for: combinedBarcode)
+    }
+
+    private func calculateMinimumNumberOfInstructions(for barcode: Barcode) -> Int {
+        let uniqueKnownDigits = Set(barcode.filter(\.isKnown))
+        guard uniqueKnownDigits.count > 1 else {
+            return 1
+        }
+
+        var numberOfDigits = uniqueKnownDigits.count
+        var calculatingNumberOfDigits = true
+        while calculatingNumberOfDigits {
+            guard numberOfDigits < barcode.count else {
+                calculatingNumberOfDigits = false
+                break
+            }
+
+            let chunks = barcode.chunks(ofCount: numberOfDigits)
+                .map { Array($0) }
+
+            let firstDigits = chunks[chunks.startIndex]
+
+            var isValid = true
+            var firstDigitsWithAssumedValues = firstDigits
+            for chunk in chunks.dropFirst() {
+                guard isValid else {
+                    break
+                }
+
+                for (index, digit) in Array(chunk).enumerated() where digit != .unknown {
+                    if firstDigitsWithAssumedValues[index] == .unknown {
+                        firstDigitsWithAssumedValues[index] = digit
+                    } else if firstDigitsWithAssumedValues[index] != digit {
+                        isValid = false
+                        break
+                    }
+                }
+            }
+
+            if isValid {
+                calculatingNumberOfDigits = false
+            } else {
+                numberOfDigits += 1
+            }
+        }
+
+        return numberOfDigits
+    }
 }
 
 extension Day04 {

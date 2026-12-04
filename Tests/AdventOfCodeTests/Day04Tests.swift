@@ -6,7 +6,7 @@ import Testing
 
 struct Day04Tests {
     // Smoke test data provided in the challenge question
-    let testData = """
+    let part1TestData = """
         rgbrgbrgbr
         ?rv
         o??v???y
@@ -17,13 +17,31 @@ struct Day04Tests {
 
     @Test
     func testPart1() {
-        let challenge = Day04(data: testData)
+        let challenge = Day04(data: part1TestData)
         #expect(challenge.part1() == 16)
     }
 
-//    @Test
-//    func testPart2() {
-//        let challenge = Day04(data: testData)
-//        #expect(challenge.part2() == )
-//    }
+    // Smoke test data provided in the challenge question
+    let part2TestData = """
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+        """
+
+    @Test
+    func testPart2() {
+        let challenge = Day04(data: part2TestData)
+        #expect(challenge.part2() == 16)
+    }
 }
