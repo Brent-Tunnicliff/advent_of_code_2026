@@ -31,9 +31,9 @@ struct Day05Tests {
         #expect(challenge.part1() == 4268)
     }
 
-//    @Test
-//    func testPart2() {
-//        let challenge = Day05(data: part2TestData)
-//        #expect(challenge.part2() == 16)
-//    }
+    @Test
+    func testPart2() {
+        let challenge = Day05(data: testData)
+        #expect(challenge.part2() == 35_332_647)
+    }
 }

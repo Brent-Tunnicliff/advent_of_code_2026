@@ -14,7 +14,15 @@ struct Day05: AdventDay {
     }
 
     func part1() -> Int {
-        var cache: [CacheKey: Value] = [:]
+        findReachableNumbers(buttonLimit: 3)
+    }
+
+    func part2() -> Int {
+        findReachableNumbers(buttonLimit: .max)
+    }
+
+    private func findReachableNumbers(buttonLimit: Int) -> Int {
+        var cache: [CacheKey: Value]? = buttonLimit == .max ? [:] : nil
 
         var queue: [(value: Value, button: Button, history: [Button])] = []
         for button in buttons {
@@ -27,20 +35,30 @@ struct Day05: AdventDay {
             let (initialValue, button, initialHistory) = queue.removeLast()
             let cacheKey = CacheKey(initialValue: initialValue, button: button)
             let newHistory = initialHistory + [button]
-            // We are at the limit.
-            guard newHistory.count <= 3 else {
+
+            guard
+                // We are at the limit.
+                newHistory.count <= buttonLimit,
+                // If we have processed this before than no need to continue with it.
+                cache?[cacheKey] == nil
+            else {
                 continue
             }
 
-            var newValue: Value
-            if let cachedValue = cache[cacheKey] {
-                newValue = cachedValue
-            } else {
-                newValue = initialValue
-                newValue.apply(button: button)
-                cache[cacheKey] = newValue
-                numbersReached[newValue.currentValue] = newHistory
+            var newValue = initialValue
+            newValue.apply(button: button)
+
+            guard newValue.isValid else {
+                continue
             }
+
+            // If we have processed this before than no need to continue with it.
+            if buttonLimit == .max, numbersReached[newValue.currentValue] != nil {
+                continue
+            }
+
+            cache?[cacheKey] = newValue
+            numbersReached[newValue.currentValue] = newHistory
 
             let buttonsToTriggerNext = buttons.filter {
                 switch $0 {
@@ -62,8 +80,6 @@ struct Day05: AdventDay {
 
         return results
     }
-
-    // func part2() -> Int {}
 }
 
 extension Day05 {
@@ -85,6 +101,10 @@ extension Day05 {
 
         var currentValue: UInt {
             digits.map(\.description).joined().asUInt
+        }
+
+        var isValid: Bool {
+            digits.count <= 4
         }
 
         mutating func apply(button: Button) {
@@ -222,5 +242,3 @@ extension StringProtocol {
         return value
     }
 }
-
-//let replaceRegex =
