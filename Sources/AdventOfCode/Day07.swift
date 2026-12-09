@@ -45,7 +45,7 @@ struct Day07: AdventDay {
         return results
     }
 
-    func part1() -> Int {
+    func part1() -> String {
         let instructions = instructions
 
         let shovelCoordinates = getCoordinates(
@@ -54,12 +54,10 @@ struct Day07: AdventDay {
             cache: Cache()
         )
 
-        // The template assumes we always return Int, so printing the real answer here.
-        print("SHOVEL=\(shovelCoordinates.x),\(shovelCoordinates.y)")
-        return shovelCoordinates.x + shovelCoordinates.y
+        return "\(shovelCoordinates.x),\(shovelCoordinates.y)"
     }
 
-    // func part2() -> Int {}
+    // func part2() -> String {}
 
     private func getCoordinates(
         location: Location,

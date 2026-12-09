@@ -41,6 +41,6 @@ struct Day07Tests {
     @Test
     func testPart1() {
         let challenge = Day07(data: testData)
-        #expect(challenge.part1() == 10185 + 13797)
+        #expect(challenge.part1() == "10185,13797")
     }
 }
